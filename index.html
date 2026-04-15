@@ -7,43 +7,84 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- ===== BOOK SCENE ===== -->
     <div class="book-scene" id="bookScene">
+      <!-- Navigation Arrows -->
+      <button class="nav-arrow nav-prev hidden" id="navPrev" aria-label="Trang trước">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button class="nav-arrow nav-next" id="navNext" aria-label="Trang tiếp">
+        <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+      </button>
+
       <div class="book" id="book">
-        <!-- SHEET 0: Bìa trước + Mục lục -->
+        <!-- Ảnh Bác Hồ — nửa trái, hiện khi chưa lật trang -->
+        <div class="book-left-hero" id="bookLeftHero">
+          <img src="assets/bac-ho.png" alt="Chủ tịch Hồ Chí Minh" />
+        </div>
+
+        <!-- Trái tim — nửa phải, hiện ở trang cuối -->
+        <div class="book-right-heart" id="bookRightHeart">
+          <div class="heart-wrap">
+            <svg class="heart-svg" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+              <path class="heart-fill" d="M50,82 C50,82 8,52 8,26 A21,21,0,0,1,50,18 A21,21,0,0,1,92,26 C92,52 50,82 50,82Z"/>
+              <path class="heart-glow" d="M50,82 C50,82 8,52 8,26 A21,21,0,0,1,50,18 A21,21,0,0,1,92,26 C92,52 50,82 50,82Z"/>
+            </svg>
+            <div class="heart-ring r1"></div>
+            <div class="heart-ring r2"></div>
+            <div class="heart-ring r3"></div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             SHEET 0 — BÌA TRƯỚC  ///  MỤC LỤC (tr.1)
+             ══════════════════════════════════════════ -->
         <div class="sheet" id="sheet-0">
-          <!-- MẶT TRƯỚC: BÌA SÁCH -->
+          <!-- BÌA TRƯỚC -->
           <div class="sheet-face sheet-front cover-front">
+            <div class="cover-particles">
+              <span class="p"></span><span class="p"></span><span class="p"></span> <span class="p"></span
+              ><span class="p"></span><span class="p"></span>
+            </div>
             <div class="cover-ornament top-left"></div>
             <div class="cover-ornament top-right"></div>
             <div class="cover-ornament bottom-left"></div>
             <div class="cover-ornament bottom-right"></div>
             <div class="cover-border"></div>
             <div class="cover-content">
+              <!-- Ngôi sao -->
+              <div class="cover-star">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <polygon
+                    points="50,8 63,36 95,36 70,57 80,89 50,70 20,89 30,57 5,36 37,36"
+                    fill="rgba(201,168,76,0.12)"
+                    stroke="rgba(201,168,76,0.5)"
+                    stroke-width="1.5"
+                  />
+                </svg>
+              </div>
               <div class="cover-course">HCM202</div>
-              <!-- SỬA TÊN ĐỀ TÀI TẠI ĐÂY -->
+
               <h1 class="cover-title">
                 Sự kế thừa và phát triển tư tưởng Hồ Chí Minh về xây dựng Đảng, Nhà nước vì dân trong Văn kiện Đại hội
-                Đảng toàn quốc lần thứ XIV của Đảng
+                Đảng toàn quốc lần thứ XIV
               </h1>
               <div class="cover-divider"></div>
-              <!-- SỬA PHỤ ĐỀ TẠI ĐÂY -->
-              <p class="cover-subtitle">[Phụ đề hoặc mô tả ngắn về đề tài]</p>
+              <!-- <p class="cover-subtitle">[Phụ đề hoặc mô tả ngắn về đề tài]</p> -->
               <div class="cover-meta">
-                <!-- SỬA THÔNG TIN SINH VIÊN -->
-                <p class="cover-author">[Họ và tên sinh viên]</p>
-                <p class="cover-university">[Tên trường đại học]</p>
+                <p class="cover-author">Nhóm 5</p>
+                <p class="cover-university">FPT University</p>
                 <p class="cover-year">2026</p>
               </div>
             </div>
           </div>
-          <!-- MẶT SAU: MỤC LỤC -->
+
+          <!-- MỤC LỤC — trang 1 -->
           <div class="sheet-face sheet-back page-content">
             <div class="page-inner">
               <div class="page-header">
@@ -51,46 +92,57 @@
                 <div class="title-underline"></div>
               </div>
               <div class="page-body toc">
-                <!-- SỬA MỤC LỤC TẠI ĐÂY -->
-                <div class="toc-item">
-                  <span class="toc-label">Chương I: Sự kế thừa: Giữ vững "cốt cách" lấy dân làm gốc</span>
-                  <span class="toc-dots"></span>
-                  <span class="toc-page">2</span>
+                <!-- Chương I -->
+                <div class="toc-group">
+                  <div class="toc-group-title">Chương I</div>
+                  <div class="toc-item toc-chapter">
+                    <span class="toc-label">Sự kế thừa: Giữ vững "cốt cách" lấy dân làm gốc</span>
+                    <span class="toc-dots"></span>
+                    <span class="toc-page">2</span>
+                  </div>
+                  <div class="toc-item toc-sub">
+                    <span class="toc-label">a) Chuyển vị thế: "Người tham gia" → "Chủ thể trung tâm"</span>
+                    <span class="toc-dots"></span>
+                    <span class="toc-page">3</span>
+                  </div>
+                  <div class="toc-item toc-sub">
+                    <span class="toc-label">b) Bước đột phá thực tiễn: "Dân thụ hưởng"</span>
+                    <span class="toc-dots"></span>
+                    <span class="toc-page">4–5</span>
+                  </div>
                 </div>
-                <div class="toc-item">
-                  <span class="toc-label">a) Chuyển vị thế từ "Người tham gia" sang "Chủ thể trung tâm"</span>
-                  <span class="toc-dots"></span>
-                  <span class="toc-page">3</span>
+                <!-- Chương II -->
+                <div class="toc-group">
+                  <div class="toc-group-title">Chương II</div>
+                  <div class="toc-item toc-chapter">
+                    <span class="toc-label">Sự phát triển: Tầm nhìn "Kỷ nguyên vươn mình"</span>
+                    <span class="toc-dots"></span>
+                    <span class="toc-page">6</span>
+                  </div>
+                  <div class="toc-item toc-sub">
+                    <span class="toc-label">a) Xác lập tâm thế "Kiến tạo tương lai"</span>
+                    <span class="toc-dots"></span>
+                    <span class="toc-page">6</span>
+                  </div>
+                  <div class="toc-item toc-sub">
+                    <span class="toc-label">b) Cuộc cách mạng tổ chức: "Sắp xếp lại giang sơn"</span>
+                    <span class="toc-dots"></span>
+                    <span class="toc-page">7</span>
+                  </div>
+                  <div class="toc-item toc-sub">
+                    <span class="toc-label">c) Mục tiêu chiến lược: Hiện thực hóa khát vọng</span>
+                    <span class="toc-dots"></span>
+                    <span class="toc-page">8</span>
+                  </div>
                 </div>
-                <div class="toc-item">
-                  <span class="toc-label">b) Bước đột phá thực tiễn: "Dân thụ hưởng"</span>
-                  <span class="toc-dots"></span>
-                  <span class="toc-page">4</span>
-                </div>
-                <div class="toc-item">
-                  <span class="toc-label">Chương II: Sự phát triển: Tầm nhìn "Kỷ nguyên vươn mình"</span>
-                  <span class="toc-dots"></span>
-                  <span class="toc-page">5</span>
-                </div>
-                <div class="toc-item">
-                  <span class="toc-label">a) Xác lập tâm thế "Kiến tạo tương lai"</span>
-                  <span class="toc-dots"></span>
-                  <span class="toc-page">6</span>
-                </div>
-                <div class="toc-item">
-                  <span class="toc-label">b) Cuộc cách mạng tổ chức - "Sắp xếp lại giang sơn"</span>
-                  <span class="toc-dots"></span>
-                  <span class="toc-page">7</span>
-                </div>
-                <div class="toc-item">
-                  <span class="toc-label">c) Mục tiêu chiến lược: Hiện thực hóa khát vọng</span>
-                  <span class="toc-dots"></span>
-                  <span class="toc-page">8</span>
-                </div>
-                <div class="toc-item">
-                  <span class="toc-label">Kết luận & Tài liệu tham khảo</span>
-                  <span class="toc-dots"></span>
-                  <span class="toc-page">10</span>
+                <!-- Kết luận -->
+                <div class="toc-group">
+                  <div class="toc-group-title">Kết luận & Tài liệu</div>
+                  <div class="toc-item toc-chapter">
+                    <span class="toc-label">Tổng hợp, Kết luận & Tài liệu tham khảo</span>
+                    <span class="toc-dots"></span>
+                    <span class="toc-page">9–12</span>
+                  </div>
                 </div>
               </div>
               <div class="page-footer">
@@ -99,308 +151,583 @@
             </div>
           </div>
         </div>
+        <!-- /sheet-0 -->
 
-        <!-- SHEET 1: Trang 2 + 3 -->
+        <!-- ══════════════════════════════════════════
+             SHEET 1 — Chương I opener (tr.2)  ///  Mục a) (tr.3)
+             ══════════════════════════════════════════ -->
         <div class="sheet" id="sheet-1">
+          <!-- Trang 2 — Chapter I opener + ảnh -->
           <div class="sheet-face sheet-front page-content">
             <div class="page-inner">
               <div class="page-header">
-                <!-- SỬA TIÊU ĐỀ CHƯƠNG 1 -->
-                <h2 class="page-title">Chương I: Sự kế thừa: Giữ vững "cốt cách" lấy dân làm gốc</h2>
-                <div class="title-underline"></div>
+                <div class="chapter-opener">
+                  <div class="chapter-label">Chương</div>
+                  <div class="chapter-num">I</div>
+                  <h2 class="chapter-title">Sự kế thừa:<br />Giữ vững "cốt cách"<br />lấy dân làm gốc</h2>
+                  <div class="chapter-rule"></div>
+                </div>
               </div>
               <div class="page-body">
-                <!-- SỬA NỘI DUNG TẠI ĐÂY -->
                 <p class="content-text">
-                  Trước hết, chúng ta cần hiểu "cốt cách" này từ đâu mà có. Bác Hồ đã đúc kết sức mạnh dân tộc từ hai
-                  chữ "Nhân dân".
+                  "Cốt cách" này bắt nguồn từ tư tưởng Hồ Chí Minh — Bác đã đúc kết sức mạnh toàn dân từ hai chữ
+                  <strong>"Nhân dân"</strong>, đó là nền tảng bất biến mà Đại hội XIV tiếp tục kế thừa và phát huy.
                 </p>
-                <h3 class="section-subtitle">TRÍCH DẪN GIÁO TRÌNH TƯ TƯỞNG HỒ CHÍ MINH</h3>
-                <div class="content-highlight">
+                <figure class="content-figure figure-md fig-p2">
+                  <img
+                    src="assets/chuong1-bac-ho-nhan-dan.png"
+                    alt="Chủ tịch Hồ Chí Minh với đồng bào — lấy dân làm gốc"
+                    loading="lazy"
+                  />
+                </figure>
+                <blockquote class="pull-quote">
                   <p>
-                    "Trong tư tưởng Hồ Chí Minh, con người là vốn quý nhất, là nhân tố quyết định thành công của cách
-                    mạng; <strong>dân là gốc của nước; nước lấy dân làm gốc; gốc có vững cây mới bền; xây lầu thắng lợi
-                    trên nền nhân dân.</strong>"
+                    "Con người là vốn quý nhất, là nhân tố quyết định thành công của cách mạng;
+                    <strong>dân là gốc của nước; gốc có vững cây mới bền; xây lầu thắng lợi trên nền nhân dân.</strong>"
                   </p>
-                </div>
-                <p class="content-text">
-                  <em>Nguồn: Giáo trình Tư tưởng Hồ Chí Minh (2021), Chương 2.</em>
-                </p>
-                <p class="content-text">
-                  Sự kế thừa ở đây là sự khẳng định giá trị cốt lõi đã giúp Đảng ta đứng vững qua 40 năm đổi mới. Đây
-                  không chỉ là kế thừa về câu chữ, mà là kế thừa về <strong>bản chất của một Đảng vì dân.</strong>
-                </p>
+                  <cite>— Giáo trình Tư tưởng Hồ Chí Minh</cite>
+                </blockquote>
               </div>
               <div class="page-footer">
-                <!-- SỬA GHI CHÚ -->
-                <span class="page-note">[Ghi chú: Nguồn tài liệu hoặc chú thích]</span>
                 <span class="page-number">2</span>
               </div>
             </div>
           </div>
+
+          <!-- Trang 3 — Mục a) Chủ thể trung tâm -->
           <div class="sheet-face sheet-back page-content">
             <div class="page-inner">
+              <div class="running-head">
+                <span>Chương I · Sự kế thừa</span>
+                <span class="running-head-course">HCM202</span>
+              </div>
               <div class="page-header">
-                <h2 class="page-title">a) Chuyển vị thế từ "Người tham gia" sang "Chủ thể trung tâm"</h2>
+                <h2 class="page-title">a) Chuyển vị thế: "Người tham gia" → "Chủ thể trung tâm"</h2>
                 <div class="title-underline"></div>
               </div>
               <div class="page-body">
                 <p class="content-text">
-                  Điểm khác biệt lớn ở đây là Văn kiện không chỉ coi dân là đối tượng được chăm sóc, mà coi dân là
+                  Sự kế thừa ở đây không chỉ là kế thừa về câu chữ, mà là kế thừa về
+                  <strong>bản chất của một Đảng vì dân</strong> — giúp Đảng ta đứng vững qua 40 năm đổi mới.
+                </p>
+                <figure class="content-figure figure-md fig-p3">
+                  <img
+                    src="assets/chuong1a-dai-hoi.png"
+                    alt="Đại hội XIV — nhân dân là chủ thể trung tâm"
+                    loading="lazy"
+                  />
+                </figure>
+                <p class="content-text">
+                  Văn kiện không chỉ coi dân là đối tượng được chăm sóc, mà coi dân là
                   <strong>nguồn lực chính</strong> để phát triển. Mọi quyết sách phải bắt nguồn từ thực tiễn đời sống
                   nhân dân.
                 </p>
-                <h3 class="section-subtitle">Trích dẫn từ Văn kiện Đại hội XIV Tập I phần Báo cáo Chính trị:</h3>
-                <div class="content-highlight">
+                <blockquote class="pull-quote">
                   <p>
-                    "Trong mọi công việc của Đảng và Nhà nước, phải luôn quán triệt sâu sắc quan điểm
-                    <strong>'dân là gốc'</strong>; thật sự tôn trọng và phát huy quyền làm chủ của nhân dân... <strong>Nhân
-                    dân là trung tâm, là chủ thể của công cuộc đổi mới; mọi chủ trương, chính sách phải thực sự xuất
-                    phát từ cuộc sống, nguyện vọng, quyền và lợi ích chính đáng của nhân dân.</strong>"
+                    "Nhân dân là trung tâm, là <strong>chủ thể của công cuộc đổi mới</strong>; mọi chủ trương, chính
+                    sách phải thực sự xuất phát từ cuộc sống, nguyện vọng, quyền và lợi ích chính đáng của nhân dân."
                   </p>
-                </div>
+                  <cite>— Văn kiện Đại hội XIV, Tập I (Báo cáo Chính trị)</cite>
+                </blockquote>
               </div>
               <div class="page-footer">
-                <span class="page-note">[Ghi chú]</span>
                 <span class="page-number">3</span>
               </div>
             </div>
           </div>
         </div>
+        <!-- /sheet-1 -->
 
-        <!-- SHEET 2: Trang 4 + 5 -->
+        <!-- ══════════════════════════════════════════
+             SHEET 2 — Mục b) Dân thụ hưởng (tr.4)  ///  4 khía cạnh (tr.5)
+             ══════════════════════════════════════════ -->
         <div class="sheet" id="sheet-2">
+          <!-- Trang 4 — b) Dân thụ hưởng + ảnh + trích dẫn -->
           <div class="sheet-face sheet-front page-content">
             <div class="page-inner">
+              <div class="running-head">
+                <span>Chương I · Dân thụ hưởng</span>
+                <span class="running-head-course">HCM202</span>
+              </div>
               <div class="page-header">
                 <h2 class="page-title">b) Bước đột phá thực tiễn: "Dân thụ hưởng"</h2>
                 <div class="title-underline"></div>
               </div>
               <div class="page-body">
                 <p class="content-text">
-                  Nếu trước đây ta chú trọng vào việc để dân biết, dân làm, thì nay Đảng nhấn mạnh vào
-                  <strong>kết quả cuối cùng</strong>. "Dân thụ hưởng" chính là mục tiêu cao nhất để củng cố niềm tin, là
-                  bằng chứng sống động nhất cho tính ưu việt của chế độ.
+                  Nếu trước đây chú trọng để dân biết, dân làm, thì nay Đảng nhấn mạnh vào
+                  <strong>kết quả cuối cùng</strong>. "Dân thụ hưởng" là mục tiêu cao nhất để củng cố niềm tin, là bằng
+                  chứng sống động nhất cho tính ưu việt của chế độ.
                 </p>
-                <p class="content-text">"Dân thụ hưởng" không chỉ là nhận phúc lợi vật chất mà bao gồm 4 khía cạnh chủ chốt:</p>
-                <ul class="content-list">
-                  <li><strong>Vật chất:</strong> Tăng trưởng kinh tế gắn liền với công bằng; người dân có thu nhập cao và dịch vụ y tế, giáo dục tốt.</li>
-                  <li><strong>Tinh thần:</strong> Được sống trong môi trường văn hóa lành mạnh, được bảo đảm quyền con người và cảm thấy hạnh phúc.</li>
-                  <li><strong>An ninh:</strong> Được sống hòa bình, an toàn, không bị đe dọa bởi tội phạm hay bất ổn xã hội.</li>
-                  <li><strong>Cơ hội:</strong> Bình đẳng trong việc phát triển bản thân, đảm bảo nguyên tắc "không ai bị bỏ lại phía sau".</li>
-                </ul>
-                <h3 class="section-subtitle">Trích dẫn từ Văn kiện Đại hội XIV Tập II Báo cáo tổng kết 40 năm đổi mới :</h3>
-                <div class="content-highlight">
+                <figure class="content-figure figure-sm fig-p4">
+                  <img
+                    src="assets/chuong1b-dan-la-goc-dai-hoi-xiv.png"
+                    alt="Đại hội XIV — khẩu hiệu Dân là gốc"
+                    loading="lazy"
+                  />
+                </figure>
+                <blockquote class="pull-quote">
                   <p>
-                    "Kiên trì thực hiện tốt phương châm: <strong>'Dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát,
-                    dân thụ hưởng'</strong>. Phải lấy sự hài lòng và tín nhiệm của nhân dân làm thước đo quan trọng để đánh
-                    giá chất lượng tổ chức bộ máy và đội ngũ cán bộ, đảng viên."
+                    "Trong mọi công việc của Đảng và Nhà nước, phải luôn quán triệt sâu sắc quan điểm
+                    <strong>'dân là gốc'</strong>; thật sự tôn trọng và phát huy quyền làm chủ của nhân dân."
                   </p>
-                </div>
+                  <cite>— Văn kiện Đại hội XIV, Tập I (Báo cáo Chính trị)</cite>
+                </blockquote>
               </div>
               <div class="page-footer">
-                <span class="page-note">[Ghi chú]</span>
                 <span class="page-number">4</span>
               </div>
             </div>
           </div>
+
+          <!-- Trang 5 — 4 khía cạnh Dân thụ hưởng + trích dẫn + ảnh -->
           <div class="sheet-face sheet-back page-content">
             <div class="page-inner">
+              <div class="running-head">
+                <span>Chương I · 4 khía cạnh thụ hưởng</span>
+                <span class="running-head-course">HCM202</span>
+              </div>
               <div class="page-header">
-                <h2 class="page-title">Chương II: Sự phát triển: Tầm nhìn "Kỷ nguyên vươn mình"</h2>
+                <h2 class="page-title">"Dân thụ hưởng" — 4 khía cạnh chủ chốt</h2>
                 <div class="title-underline"></div>
               </div>
               <div class="page-body">
-                <p class="content-text">
-                  Đây là sự phát triển về <strong>tư duy chiến lược</strong>. Nếu "kế thừa" là giữ vững nền tảng, thì
-                  "phát triển" là sự bứt phá khỏi những khuôn mẫu cũ để thích ứng với thời đại công nghệ số và vị thế
-                  mới của đất nước.
-                </p>
-                <p class="content-text">
-                  Từ nền tảng đó, Chương II làm rõ tầm nhìn "Kỷ nguyên vươn mình" như một định hướng chiến lược để
-                  đất nước phát triển nhanh, bền vững và nâng cao chất lượng phục vụ nhân dân.
-                </p>
+                <div class="key-point">
+                  <div class="key-point-num">01</div>
+                  <div class="key-point-body">
+                    <div class="key-point-title">Vật chất</div>
+                    <p class="key-point-text">
+                      Thu nhập cao, y tế &amp; giáo dục chất lượng; tăng trưởng gắn với
+                      <strong>công bằng xã hội</strong> — thành quả phải đến tay người dân.
+                    </p>
+                  </div>
+                </div>
+                <div class="key-point">
+                  <div class="key-point-num">02</div>
+                  <div class="key-point-body">
+                    <div class="key-point-title">Tinh thần</div>
+                    <p class="key-point-text">
+                      Môi trường văn hóa lành mạnh; quyền con người được tôn trọng và
+                      <strong>hạnh phúc được bảo đảm</strong> trong mọi tầng lớp nhân dân.
+                    </p>
+                  </div>
+                </div>
+                <div class="key-point">
+                  <div class="key-point-num">03</div>
+                  <div class="key-point-body">
+                    <div class="key-point-title">An ninh</div>
+                    <p class="key-point-text">
+                      Sống hòa bình, an toàn; không bị đe dọa bởi tội phạm hay
+                      <strong>bất ổn xã hội</strong> — nền tảng cho phát triển bền vững.
+                    </p>
+                  </div>
+                </div>
+                <div class="key-point">
+                  <div class="key-point-num">04</div>
+                  <div class="key-point-body">
+                    <div class="key-point-title">Cơ hội</div>
+                    <p class="key-point-text">
+                      Bình đẳng phát triển bản thân theo nguyên tắc
+                      <strong>"không ai bị bỏ lại phía sau"</strong> — mọi người dân đều có cơ hội vươn lên.
+                    </p>
+                  </div>
+                </div>
+                <blockquote class="pull-quote">
+                  <p>
+                    "Kiên trì thực hiện phương châm:
+                    <strong>'Dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng'</strong>."
+                  </p>
+                  <cite>— Văn kiện Đại hội XIV, Tập II (Báo cáo 40 năm đổi mới)</cite>
+                </blockquote>
               </div>
               <div class="page-footer">
-                <span class="page-note">[Ghi chú]</span>
                 <span class="page-number">5</span>
               </div>
             </div>
           </div>
         </div>
+        <!-- /sheet-2 -->
 
-        <!-- SHEET 3: Trang 6 + 7 -->
+        <!-- ══════════════════════════════════════════
+             SHEET 3 — Chương II opener (tr.6)  ///  Mục b) (tr.7)
+             ══════════════════════════════════════════ -->
         <div class="sheet" id="sheet-3">
+          <!-- Trang 6 — Chapter II opener + a) + ảnh -->
           <div class="sheet-face sheet-front page-content">
             <div class="page-inner">
               <div class="page-header">
-                <h2 class="page-title">a) Xác lập tâm thế "Kiến tạo tương lai"</h2>
-                <div class="title-underline"></div>
+                <div class="chapter-opener">
+                  <div class="chapter-label">Chương</div>
+                  <div class="chapter-num">II</div>
+                  <h2 class="chapter-title">Sự phát triển:<br />Tầm nhìn "Kỷ nguyên<br />vươn mình"</h2>
+                  <div class="chapter-rule"></div>
+                </div>
               </div>
               <div class="page-body">
                 <p class="content-text">
-                  Khái niệm "Vươn mình" hàm ý một trạng thái chủ động. Việt Nam không còn chỉ hội nhập để tồn tại, mà
-                  hội nhập để vươn lên dẫn dắt và khẳng định tầm vóc dân tộc trên trường quốc tế.
+                  Đây là sự phát triển về <strong>tư duy chiến lược</strong> — bứt phá khỏi khuôn mẫu cũ để thích ứng
+                  với thời đại công nghệ số và vị thế mới của đất nước.
                 </p>
-                <h3 class="section-subtitle">Trích dẫn từ Văn kiện Đại hội XIV Tập II phần Diễn văn bế mạc của Tổng Bí thư:</h3>
-                <div class="content-highlight">
-                  <p>
-                    "Đất nước đang đứng trước vận hội mới, thời điểm lịch sử mới, bước vào kỷ nguyên mới,
-                    <strong>kỷ nguyên vươn mình của dân tộc Việt Nam.</strong> Đây là giai đoạn để chúng ta
-                    <strong>tự tin, tự lực, tự cường, chủ động kiến tạo tương lai,</strong> đưa Việt Nam sánh vai với các
-                    cường quốc năm châu."
-                  </p>
-                </div>
+                <h3 class="section-subtitle">a) Xác lập tâm thế "Kiến tạo tương lai"</h3>
+                <p class="content-text">
+                  "Vươn mình" hàm ý trạng thái chủ động: Việt Nam không chỉ hội nhập để tồn tại, mà hội nhập để
+                  <strong>vươn lên dẫn dắt</strong> và khẳng định tầm vóc dân tộc trên trường quốc tế.
+                </p>
+                <figure class="content-figure figure-md fig-p6">
+                  <img
+                    src="assets/chuong2a-dai-hoi-xiv-bac-ho-nhan-dan.png"
+                    alt="Đại hội XIV — kỷ nguyên vươn mình của dân tộc"
+                    loading="lazy"
+                    style="object-fit: contain; object-position: center center; background: var(--paper)"
+                  />
+                </figure>
               </div>
               <div class="page-footer">
-                <span class="page-note">[Ghi chú]</span>
                 <span class="page-number">6</span>
               </div>
             </div>
           </div>
+
+          <!-- Trang 7 — Trích dẫn TBT + b) Cách mạng tổ chức -->
           <div class="sheet-face sheet-back page-content">
             <div class="page-inner">
+              <div class="running-head">
+                <span>Chương II · Kỷ nguyên vươn mình</span>
+                <span class="running-head-course">HCM202</span>
+              </div>
               <div class="page-header">
-                <h2 class="page-title">b) Cuộc cách mạng tổ chức - "Sắp xếp lại giang sơn"</h2>
+                <h2 class="page-title">b) Cuộc cách mạng tổ chức: "Sắp xếp lại giang sơn"</h2>
                 <div class="title-underline"></div>
               </div>
               <div class="page-body">
+                <blockquote class="pull-quote">
+                  <p>
+                    "Đất nước bước vào <strong>kỷ nguyên vươn mình của dân tộc Việt Nam</strong> — giai đoạn để chúng ta
+                    <strong>tự tin, tự lực, tự cường, chủ động kiến tạo tương lai</strong>, đưa Việt Nam sánh vai với
+                    các cường quốc năm châu."
+                  </p>
+                  <cite>— Diễn văn bế mạc Đại hội XIV của Tổng Bí thư</cite>
+                </blockquote>
                 <p class="content-text">
-                  Để vươn mình, con tàu quốc gia không thể mang theo bộ máy cồng kềnh, trì trệ. Văn kiện Đại hội XIV
-                  coi chuyển đổi số và tinh gọn bộ máy là <strong>"động lực kép"</strong> để giải phóng mọi nguồn lực
-                  đang bị nghẽn lại.
+                  Để vươn mình, con tàu quốc gia không thể mang theo bộ máy cồng kềnh, trì trệ. Văn kiện coi chuyển đổi
+                  số và tinh gọn bộ máy là <strong>"động lực kép"</strong>
+                  giải phóng mọi nguồn lực đang bị nghẽn lại.
                 </p>
-                <h3 class="section-subtitle">Trích dẫn từ Văn kiện Đại hội XIV Tập I phần Báo cáo Chính trị:</h3>
-                <div class="content-highlight">
+                <blockquote class="pull-quote">
                   <p>
                     "Tập trung thực hiện cuộc <strong>cách mạng về tổ chức bộ máy hệ thống chính trị</strong>;
-                    <strong>tinh gọn, hoạt động hiệu lực, hiệu quả.</strong> Đẩy mạnh chuyển đổi số toàn diện, coi đây là
-                    <strong>động lực chính để nâng cao năng suất lao động và tạo ra không gian phát triển mới.</strong>"
+                    <strong>tinh gọn, hoạt động hiệu lực, hiệu quả.</strong>
+                    Đẩy mạnh chuyển đổi số, coi đây là <strong>động lực chính nâng cao năng suất</strong>
+                    lao động và tạo không gian phát triển mới."
                   </p>
-                </div>
+                  <cite>— Văn kiện Đại hội XIV, Tập I (Báo cáo Chính trị)</cite>
+                </blockquote>
               </div>
               <div class="page-footer">
-                <span class="page-note">[Ghi chú]</span>
                 <span class="page-number">7</span>
               </div>
             </div>
           </div>
         </div>
+        <!-- /sheet-3 -->
 
-        <!-- SHEET 4: Trang 8 + 9 -->
+        <!-- ══════════════════════════════════════════
+             SHEET 4 — Bản đồ 34 tỉnh (tr.8)  ///  Mục c) + Timeline (tr.9)
+             ══════════════════════════════════════════ -->
         <div class="sheet" id="sheet-4">
-          <div class="sheet-face sheet-front page-content">
+          <!-- Trang 8 — Bản đồ 34 tỉnh thành Việt Nam -->
+          <div class="sheet-face sheet-front page-fullimg">
+            <img
+              src="assets/viet-nam-34-tinh.png"
+              alt="34 tỉnh thành Việt Nam — Sắp xếp lại giang sơn"
+              loading="lazy"
+            />
+            <div class="fullimg-page-num">8</div>
+          </div>
+
+          <!-- Trang 9 — c) Mục tiêu chiến lược + lộ trình 2030/2045 -->
+          <div class="sheet-face sheet-back page-content">
             <div class="page-inner">
+              <div class="running-head">
+                <span>Chương II · Mục tiêu chiến lược</span>
+                <span class="running-head-course">HCM202</span>
+              </div>
               <div class="page-header">
                 <h2 class="page-title">c) Mục tiêu chiến lược: Hiện thực hóa khát vọng</h2>
                 <div class="title-underline"></div>
               </div>
               <div class="page-body">
                 <p class="content-text">
-                  Sự phát triển này có lộ trình rất cụ thể. Đảng ta xác định các mốc <strong>2030</strong> và
-                  <strong>2045</strong> là những bài kiểm tra lịch sử cho bản lĩnh của dân tộc trong kỷ nguyên mới.
+                  Đảng ta xác định các mốc <strong>2030</strong> và <strong>2045</strong>
+                  là những bài kiểm tra lịch sử cho bản lĩnh của dân tộc trong kỷ nguyên mới.
                 </p>
-                <h3 class="section-subtitle">Trích dẫn từ Văn kiện Đại hội XIV Tập II phần Nghị quyết Đại hội XIV:</h3>
-                <div class="content-highlight">
+                <blockquote class="pull-quote">
                   <p>
-                    "Phấn đấu đến năm 2030: <strong>Là nước đang phát triển, có công nghiệp hiện đại, thu nhập trung
-                    bình cao.</strong> Đến năm 2045: <strong>Trở thành nước phát triển, thu nhập cao, theo định hướng xã
-                    hội chủ nghĩa.</strong>"
+                    "Phấn đấu đến năm 2030 là nước đang phát triển, công nghiệp hiện đại, thu nhập trung bình cao. Đến
+                    năm 2045
+                    <strong>trở thành nước phát triển, thu nhập cao, theo định hướng xã hội chủ nghĩa.</strong>"
                   </p>
+                  <cite>— Nghị quyết Đại hội XIV</cite>
+                </blockquote>
+                <h3 class="section-subtitle">Lộ trình chiến lược quốc gia</h3>
+                <div class="timeline">
+                  <div class="timeline-item">
+                    <div class="timeline-year">2030</div>
+                    <div class="timeline-content">
+                      <div class="timeline-title">Nước đang phát triển</div>
+                      <div class="timeline-text">
+                        Công nghiệp hiện đại, thu nhập trung bình cao, kinh tế số hàng đầu khu vực.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-year">2045</div>
+                    <div class="timeline-content">
+                      <div class="timeline-title">Nước phát triển — thu nhập cao</div>
+                      <div class="timeline-text">Theo định hướng XHCN — sánh vai với các cường quốc năm châu.</div>
+                    </div>
+                  </div>
                 </div>
               </div>
               <div class="page-footer">
-                <span class="page-note">[Ghi chú]</span>
-                <span class="page-number">8</span>
-              </div>
-            </div>
-          </div>
-          <div class="sheet-face sheet-back page-content">
-            <div class="page-inner">
-              <div class="page-header">
-                <h2 class="page-title">Tổng hợp Chương II và định hướng triển khai</h2>
-                <div class="title-underline"></div>
-              </div>
-              <div class="page-body">
-                <h3 class="section-subtitle">1. Ba phương diện phát triển cốt lõi</h3>
-                <ul class="content-list">
-                  <li><strong>Vị thế:</strong> Chuyển từ "người tham gia" sang <strong>"chủ thể trung tâm"</strong>; nhân dân là nguồn lực chính, mọi quyết sách phải bắt nguồn từ thực tiễn đời sống.</li>
-                  <li><strong>Mục tiêu:</strong> Tập trung vào <strong>"Dân thụ hưởng"</strong> làm thước đo cao nhất; bao gồm cả giá trị vật chất, tinh thần, an ninh và cơ hội phát triển công bằng.</li>
-                  <li><strong>Động lực:</strong> Thực hiện "cuộc cách mạng" tổ chức và <strong>chuyển đổi số</strong> để tinh gọn bộ máy, giải phóng các nguồn lực đang bị nghẽn.</li>
-                </ul>
-
-                <h3 class="section-subtitle">2. Sơ đồ tư duy: Tầm nhìn &amp; Chiến lược</h3>
-                <p class="content-text"><strong>Tầm nhìn:</strong> Kỷ nguyên vươn mình, tự lực, tự cường kiến tạo tương lai.</p>
-                <p class="content-text"><strong>Tổ chức:</strong> Bộ máy tinh gọn + Chuyển đổi số toàn diện.</p>
-                <p class="content-text"><strong>Mục tiêu:</strong></p>
-                <ul class="content-list">
-                  <li><strong>2030:</strong> Nước đang phát triển, công nghiệp hiện đại, thu nhập trung bình cao.</li>
-                  <li><strong>2045:</strong> Nước phát triển, thu nhập cao.</li>
-                </ul>
-
-                <h3 class="section-subtitle">3. Định hướng triển khai thực tiễn</h3>
-                <ul class="content-list">
-                  <li><strong>Phương châm:</strong> Kiên trì "Dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng".</li>
-                  <li><strong>Thước đo:</strong> Lấy sự hài lòng và tín nhiệm của nhân dân để đánh giá cán bộ và bộ máy.</li>
-                  <li><strong>Kết luận:</strong> Sự phát triển này là bước đột phá về tư duy chiến lược, đưa Việt Nam chủ động bước vào kỷ nguyên mới.</li>
-                </ul>
-              </div>
-              <div class="page-footer">
-                <span class="page-note">[Ghi chú]</span>
                 <span class="page-number">9</span>
               </div>
             </div>
           </div>
         </div>
+        <!-- /sheet-4 -->
 
-        <!-- SHEET 5: Trang Kết luận + Bìa sau -->
-        <div class="sheet" id="sheet-5">
+        <!-- ══════════════════════════════════════════
+             SHEET 4C — Tổng hợp 3 trụ cột (tr.10)  ///  Định hướng triển khai (tr.11)
+             ══════════════════════════════════════════ -->
+        <div class="sheet" id="sheet-4c">
+          <!-- Trang 10 — Tổng hợp Chương II: 3 trụ cột -->
           <div class="sheet-face sheet-front page-content">
             <div class="page-inner">
+              <div class="running-head">
+                <span>Tổng hợp · Chương II</span>
+                <span class="running-head-course">HCM202</span>
+              </div>
               <div class="page-header">
-                <h2 class="page-title">Kết Luận & Tài Liệu Tham Khảo</h2>
+                <h2 class="page-title">Tổng hợp Chương II — Ba trụ cột phát triển</h2>
                 <div class="title-underline"></div>
               </div>
               <div class="page-body">
-                <h3 class="section-subtitle">Kết luận</h3>
-                <ul class="content-list">
-                  <li><strong>Giá trị cốt lõi:</strong> Đại hội XIV tiếp tục khẳng định bản chất "Dân là gốc", chuyển từ vị thế dân là đối tượng được chăm sóc sang <strong>chủ thể trung tâm</strong> của công cuộc đổi mới.</li>
-                  <li><strong>Đột phá chiến lược:</strong> Xác lập tư duy <strong>"Dân thụ hưởng"</strong> là mục tiêu cao nhất, đồng thời sử dụng chuyển đổi số và tinh gọn bộ máy làm <strong>"động lực kép"</strong> để giải phóng nguồn lực quốc gia.</li>
-                  <li><strong>Khát vọng dân tộc:</strong> Mở ra <strong>"Kỷ nguyên vươn mình"</strong> với lộ trình cụ thể: trở thành nước có thu nhập trung bình cao vào năm 2030 và nước phát triển vào năm 2045.</li>
-                  <li><strong>Ý nghĩa thực tiễn:</strong> Việc lấy sự hài lòng của nhân dân làm thước đo đánh giá cán bộ tạo ra bước ngoặt trong công tác xây dựng Đảng và Nhà nước vì dân trong thời đại mới.</li>
-                </ul>
-                <h3 class="section-subtitle">Tài liệu tham khảo</h3>
-                <ol class="references">
-                  <li>Văn kiện Đại hội đại biểu toàn quốc lần thứ XIV (Tập I: Báo cáo Chính trị).</li>
-                  <li>Văn kiện Đại hội đại biểu toàn quốc lần thứ XIV (Tập II: Báo cáo tổng kết 40 năm đổi mới, Nghị quyết Đại hội).</li>
-                  <li>Giáo trình Tư tưởng Hồ Chí Minh.</li>
-                </ol>
+                <div class="key-point">
+                  <div class="key-point-num">01</div>
+                  <div class="key-point-body">
+                    <div class="key-point-title">Vị thế Nhân dân</div>
+                    <p class="key-point-text">
+                      Chuyển từ "người tham gia" sang <strong>"chủ thể trung tâm"</strong>; mọi quyết sách bắt nguồn từ
+                      thực tiễn và nguyện vọng của nhân dân.
+                    </p>
+                  </div>
+                </div>
+                <div class="key-point">
+                  <div class="key-point-num">02</div>
+                  <div class="key-point-body">
+                    <div class="key-point-title">Mục tiêu "Dân thụ hưởng"</div>
+                    <p class="key-point-text">
+                      Thước đo cao nhất gồm 4 giá trị: vật chất, tinh thần, an ninh và cơ hội phát triển công bằng —
+                      không ai bị bỏ lại phía sau.
+                    </p>
+                  </div>
+                </div>
+                <div class="key-point">
+                  <div class="key-point-num">03</div>
+                  <div class="key-point-body">
+                    <div class="key-point-title">Động lực kép</div>
+                    <p class="key-point-text">
+                      Tinh gọn bộ máy + <strong>chuyển đổi số toàn diện</strong> để giải phóng nguồn lực đang bị nghẽn,
+                      tạo không gian phát triển mới cho kỷ nguyên vươn mình.
+                    </p>
+                  </div>
+                </div>
               </div>
               <div class="page-footer">
-                <span class="page-note">[Ghi chú]</span>
                 <span class="page-number">10</span>
               </div>
             </div>
           </div>
-          <!-- MẶT SAU: BÌA SAU -->
-          <div class="sheet-face sheet-back cover-back">
-            <div class="cover-border"></div>
-            <div class="cover-content back-content">
-              <div class="back-icon">&#10047;</div>
-              <h2 class="back-title">Cảm ơn đã lắng nghe</h2>
-              <div class="cover-divider"></div>
-              <!-- SỬA THÔNG TIN LIÊN HỆ -->
-              <p class="back-info">[Họ và tên sinh viên]</p>
-              <p class="back-info">[Email liên hệ]</p>
-              <p class="back-info">[Tên trường đại học]</p>
-              <p class="back-course">HCM202 — 2026</p>
+
+          <!-- Trang 11 — Định hướng triển khai thực tiễn -->
+          <div class="sheet-face sheet-back page-content">
+            <div class="page-inner">
+              <div class="running-head">
+                <span>Tổng hợp · Định hướng triển khai</span>
+                <span class="running-head-course">HCM202</span>
+              </div>
+              <div class="page-header">
+                <h2 class="page-title">Định hướng triển khai thực tiễn</h2>
+                <div class="title-underline"></div>
+              </div>
+              <div class="page-body">
+                <ul class="content-list">
+                  <li>
+                    <strong>Phương châm hành động:</strong> Kiên trì "Dân biết, dân bàn, dân làm, dân kiểm tra, dân giám
+                    sát, dân thụ hưởng" trong mọi chủ trương, chính sách.
+                  </li>
+                  <li>
+                    <strong>Thước đo đánh giá:</strong> Lấy sự hài lòng và tín nhiệm của nhân dân làm thước đo chất
+                    lượng cán bộ và bộ máy nhà nước.
+                  </li>
+                  <li>
+                    <strong>Bước đột phá chiến lược:</strong> Đây là bước đột phá về tư duy, đưa Việt Nam chủ động bước
+                    vào kỷ nguyên mới với niềm tin vững chắc của toàn dân.
+                  </li>
+                </ul>
+                <blockquote class="pull-quote">
+                  <p>
+                    "Phải lấy sự <strong>hài lòng và tín nhiệm của nhân dân</strong>
+                    làm thước đo quan trọng để đánh giá chất lượng tổ chức bộ máy và đội ngũ cán bộ, đảng viên."
+                  </p>
+                  <cite>— Văn kiện Đại hội XIV, Tập II (Báo cáo 40 năm đổi mới)</cite>
+                </blockquote>
+              </div>
+              <div class="page-footer">
+                <span class="page-number">11</span>
+              </div>
             </div>
           </div>
         </div>
+        <!-- /sheet-4c -->
+
+        <!-- ══════════════════════════════════════════
+             SHEET 4B — Kết luận (tr.12)  ///  Tài liệu tham khảo (tr.13)
+             ══════════════════════════════════════════ -->
+        <div class="sheet" id="sheet-4b">
+          <!-- Trang 12 — Kết luận (4 điểm) -->
+          <div class="sheet-face sheet-front page-content">
+            <div class="page-inner">
+              <div class="running-head">
+                <span>Kết luận</span>
+                <span class="running-head-course">HCM202</span>
+              </div>
+              <div class="page-header">
+                <h2 class="page-title">Kết Luận</h2>
+                <div class="title-underline"></div>
+              </div>
+              <div class="page-body">
+                <div class="conclusion-list">
+                  <div class="conclusion-item">
+                    <div class="conclusion-dot"></div>
+                    <p class="conclusion-text">
+                      <strong>Giá trị cốt lõi:</strong> Đại hội XIV khẳng định "Dân là gốc", chuyển nhân dân từ đối
+                      tượng được chăm sóc sang <strong>chủ thể trung tâm</strong> của công cuộc đổi mới.
+                    </p>
+                  </div>
+                  <div class="conclusion-item">
+                    <div class="conclusion-dot"></div>
+                    <p class="conclusion-text">
+                      <strong>Đột phá chiến lược:</strong> Tư duy <strong>"Dân thụ hưởng"</strong>
+                      là mục tiêu cao nhất; chuyển đổi số và tinh gọn bộ máy là
+                      <strong>"động lực kép"</strong> giải phóng nguồn lực quốc gia.
+                    </p>
+                  </div>
+                  <div class="conclusion-item">
+                    <div class="conclusion-dot"></div>
+                    <p class="conclusion-text">
+                      <strong>Khát vọng dân tộc:</strong> Mở ra <strong>"Kỷ nguyên vươn mình"</strong>
+                      với lộ trình cụ thể: thu nhập trung bình cao vào 2030 và trở thành nước phát triển vào 2045.
+                    </p>
+                  </div>
+                  <div class="conclusion-item">
+                    <div class="conclusion-dot"></div>
+                    <p class="conclusion-text">
+                      <strong>Ý nghĩa thực tiễn:</strong> Lấy sự hài lòng của nhân dân làm thước đo đánh giá cán bộ —
+                      bước ngoặt trong công tác xây dựng Đảng và Nhà nước vì dân trong thời đại mới.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="page-footer">
+                <span class="page-number">12</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trang 13 — Tài liệu tham khảo -->
+          <div class="sheet-face sheet-back page-content">
+            <div class="page-inner">
+              <div class="running-head">
+                <span>Tài liệu tham khảo</span>
+                <span class="running-head-course">HCM202</span>
+              </div>
+              <div class="page-header">
+                <h2 class="page-title">Tài Liệu Tham Khảo</h2>
+                <div class="title-underline"></div>
+              </div>
+              <div class="page-body">
+                <ol class="references">
+                  <li>
+                    Đảng Cộng sản Việt Nam (2025).
+                    <em>Văn kiện Đại hội đại biểu toàn quốc lần thứ XIV — Tập I: Báo cáo Chính trị.</em>
+                    NXB Chính trị Quốc gia Sự thật.
+                  </li>
+                  <li>
+                    Đảng Cộng sản Việt Nam (2025).
+                    <em
+                      >Văn kiện Đại hội đại biểu toàn quốc lần thứ XIV — Tập II: Báo cáo tổng kết 40 năm đổi mới, Nghị
+                      quyết Đại hội.</em
+                    >
+                    NXB Chính trị Quốc gia Sự thật.
+                  </li>
+                  <li>
+                    Bộ Giáo dục và Đào tạo (2023).
+                    <em>Giáo trình Tư tưởng Hồ Chí Minh.</em>
+                    NXB Chính trị Quốc gia Sự thật.
+                  </li>
+                </ol>
+              </div>
+              <div class="page-footer">
+                <span class="page-number">13</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /sheet-4b -->
+
+        <!-- ══════════════════════════════════════════
+             SHEET 5 — Trang kết (closing)  ///  BÌA SAU
+             ══════════════════════════════════════════ -->
+        <div class="sheet" id="sheet-5">
+          <!-- Trang closing — trang kết thúc trang trí -->
+          <div class="sheet-face sheet-front page-closing">
+            <div class="closing-inner">
+              <div class="closing-ornament">✦</div>
+              <div class="closing-rule"></div>
+              <p class="closing-label">HCM202 · Nhóm 5 · 2026</p>
+            </div>
+          </div>
+
+          <!-- BÌA SAU -->
+          <div class="sheet-face sheet-back cover-back">
+            <div class="cover-border"></div>
+            <div class="cover-content back-content">
+              <div class="back-icon">✦</div>
+              <h2 class="back-title">Cảm Ơn Thầy và Các Bạn Đã Lắng Nghe</h2>
+              <div class="cover-divider"></div>
+              <p class="back-info">Nhóm 5</p>
+              <p class="back-info">FPT University</p>
+              <p class="back-course">HCM202 · 2026</p>
+            </div>
+          </div>
+        </div>
+        <!-- /sheet-5 -->
       </div>
+      <!-- /.book -->
+    </div>
+    <!-- /.book-scene -->
+
+    <!-- Bottom progress controls -->
+    <div class="book-controls" id="bookControls">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="page-info" id="pageInfo">Bìa</div>
     </div>
 
-    <div class="hint" id="hint">Click nửa phải sách để lật tiếp, nửa trái để lật lại</div>
+    <div class="hint" id="hint">Click nửa phải để lật tiếp &nbsp;·&nbsp; nửa trái để lật lại &nbsp;·&nbsp; ← →</div>
 
     <script src="script.js"></script>
   </body>
