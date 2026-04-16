@@ -1,7 +1,7 @@
 /**
  * FLIP BOOK — Premium magazine flipbook
  * Features: flip navigation, progress bar, touch/swipe,
- * keyboard support, content reveal animations, nav arrows.
+ * keyboard support, content reveal animations, nav arrows.cc
  */
 
 (function () {
