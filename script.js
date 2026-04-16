@@ -103,7 +103,7 @@
       updateProgress();
       updateLeftHero();
       if (current < TOTAL) {
-        revealContent(sheets[current]);
+        setTimeout(function () { revealContent(sheets[current]); }, 200);
       }
     }, MID_MS);
 

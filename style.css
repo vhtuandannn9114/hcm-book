@@ -421,21 +421,46 @@ body::after {
   border: 1.5px solid rgba(192, 32, 32, 0.4);
   animation: heartRingPulse 1.4s ease-out infinite;
 }
-.heart-ring.r2 { animation-delay: 0.28s; }
-.heart-ring.r3 { animation-delay: 0.56s; }
+.heart-ring.r2 {
+  animation-delay: 0.28s;
+}
+.heart-ring.r3 {
+  animation-delay: 0.56s;
+}
 
 @keyframes heartBeat {
-  0%   { transform: scale(1); }
-  14%  { transform: scale(1.18); }
-  28%  { transform: scale(1); }
-  42%  { transform: scale(1.1); }
-  56%  { transform: scale(1); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.18);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.1);
+  }
+  56% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 @keyframes heartRingPulse {
-  0%   { transform: scale(0.8); opacity: 0.6; }
-  80%  { transform: scale(1.9); opacity: 0; }
-  100% { transform: scale(1.9); opacity: 0; }
+  0% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  80% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
 }
 
 /* Ảnh Bác Hồ — nửa trái cuốn sách */
@@ -458,8 +483,8 @@ body::after {
   object-position: left center;
   opacity: 0.97;
   filter: none;
-  mask-image: linear-gradient(to right, rgba(0,0,0,1) 72%, rgba(0,0,0,0) 100%);
-  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 72%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0) 100%);
   transition: opacity 0.6s ease;
 }
 
@@ -649,6 +674,7 @@ body::after {
 
 /* =============================================
    7. COVER BACKkk
+   7. COVER BACK
    ============================================= */
 .cover-back {
   background:
